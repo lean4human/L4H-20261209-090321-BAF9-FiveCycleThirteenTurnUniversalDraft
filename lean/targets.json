@@ -9,5 +9,36 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-090321-BAF9-FiveCycleThirteenTurnUniversalDraft",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a fixed picking order of thirteen turns that guarantees envy-freeness up to any good (EFX) along the five-cycle for every positive Borda valuation profile? In the notation of the paper, is $13\\in\\sigma(C_5)$?",
+          "title": "Anholcer et al. Problem 7.4 on universal thirteen-turn drafts on the five-cycle",
+          "value": "The answer determines whether the guarantee of the five-word menu in Theorem 6.8 can be achieved with a single order chosen before the valuations are known."
+        },
+        "zh": {
+          "statement": "是否存在一个固定的十三轮选取顺序，使得对每一种正 Borda 估值配置，按该顺序选取所得的分配都在五阶圈的各条边上满足任意移除一件物品后的无嫉妒性（EFX）？用论文的记号，这就是问 $13\\in\\sigma(C_5)$ 是否成立。",
+          "title": "Anholcer 等人的问题 7.4（五阶圈上的通用十三轮选取顺序）",
+          "value": "这个问题决定了定理 6.8 中五个候选顺序给出的 EFX 保证能否用一个在得知估值之前就固定的顺序实现。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Marcin Anholcer",
+          "Maciej Bartkowiak",
+          "Bartłomiej Bosek",
+          "Jarosław Grytczuk"
+        ],
+        "locator": "arXiv:2612.02800v1, §7, Problem 7.4 (Menus), second question, “Is 13 ∈ σ(C₅)?” (p. 14).",
+        "path": "README.md",
+        "prior_credit": "Marcin Anholcer, Maciej Bartkowiak, Bartłomiej Bosek, and Jarosław Grytczuk posed the question. Their Theorem 6.8 gives a five-word menu from which a working order can be chosen for each profile. TrureTuring formalized the negative answer to the single-order question in Lean.",
+        "revision": "9c262195ecbf38ff3f44f412ffdd90a47c4e904e",
+        "sha256": "66069ebd3eb44130b303d917ea9897e73c151ad434f1a9677fa29ef870c6e3f4"
+      },
+      "state": "preparing",
+      "target_digest": "94169acc3e53df6d38827d6048ab80b70f64732ee1c438cbfe6767c70cae8f70"
+    }
+  }
 }
