@@ -24,6 +24,30 @@
           "value": "这个问题决定了定理 6.8 中五个候选顺序给出的 EFX 保证能否用一个在得知估值之前就固定的顺序实现。"
         }
       },
+      "review": {
+        "boundary_cases": "The word may repeat or omit agent labels. On the last turn the unique unpicked good is taken. An empty target bundle imposes no EFX clause in that direction, and deleting the sole good from a singleton leaves value zero.",
+        "correspondence": {
+          "conclusion": "The proposition asserts the existence of a fixed thirteen-turn word whose sincere allocation satisfies EFX along each arc for every positive Borda profile.",
+          "correspondence": "Zero-based labels identify the cycle vertices, turns, and goods with the appropriate finite types. The map from rank r to score 13 − r is a bijection. The strict comparisons against all later picks specify the unique greedy run, and the least-valued deletion in the paper is equivalent to testing every deletion.",
+          "definitions": "Section 2.1 on pages 3–4 defines positive additive Borda profiles, sincere picking, the ordered comparison on each arc, and the spectrum of lengths of universal words.",
+          "hypotheses": "The comparison graph is the five-cycle and there are thirteen goods. Each of the five agents may independently assign the scores one through thirteen bijectively to the goods.",
+          "reviewer": "site-review-1-5NycQFMbY9DY97BMtHdFJJ216YhXqi1Qb7QkLb-3w",
+          "scope": "The frozen proposition decides the second question of Problem 7.4. The first concerns a two-word menu for six goods on K₄, and the last concerns finiteness of complete-graph menus.",
+          "source_statement": "Anholcer, Bartkowiak, Bosek, and Grytczuk ask whether thirteen belongs to the universal-length spectrum of the five-cycle in arXiv:2612.02800v1, §7, Problem 7.4, second question, printed and PDF page 14."
+        },
+        "dependencies": "The mathematical definitions come from §2.1, and the precise question and the five-rotation bound appear on page 14. The target imports Mathlib's finite sums and cycle graph. The pinned upstream proof separately supplies the refutation.",
+        "domains": "Every function from Fin 13 to Fin 5 is an admissible word and each profile is an independent tuple of five permutations of Fin 13. A permutation of the goods indexed by turns assigns every good exactly once.",
+        "evidence": {
+          "audit_sha256": "b6392065bec205d490f81064138283e0f01f95b2da07ea71d8e66b99b02360a1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d36e490c977dd40202dca4dbf216bf4ac01d185d635b8245dae87c3e3e0d7005"
+        },
+        "nonvacuity": "There are words and profiles, including a constant word and the profile of five identity rankings. Every word and profile determine a unique sincere run. For the constant word, a neighbor with no goods envies the thirteen-good bundle after any one deletion.",
+        "preparer": "site-publication-9c262195ecbf38ff3f44f412ffdd90a47c4e904e",
+        "reviewer": "site-review-1-5NycQFMbY9DY97BMtHdFJJ216YhXqi1Qb7QkLb-3w",
+        "source_sha256": "66069ebd3eb44130b303d917ea9897e73c151ad434f1a9677fa29ef870c6e3f4",
+        "target_digest": "94169acc3e53df6d38827d6048ab80b70f64732ee1c438cbfe6767c70cae8f70"
+      },
       "source": {
         "authors": [
           "Marcin Anholcer",
@@ -37,7 +61,7 @@
         "revision": "9c262195ecbf38ff3f44f412ffdd90a47c4e904e",
         "sha256": "66069ebd3eb44130b303d917ea9897e73c151ad434f1a9677fa29ef870c6e3f4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "94169acc3e53df6d38827d6048ab80b70f64732ee1c438cbfe6767c70cae8f70"
     }
   }
