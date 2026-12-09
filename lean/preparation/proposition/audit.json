@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The word may repeat labels or omit an agent. There is no requirement of permutation rounds or equal bundle sizes.",
+      "clause": "word-before-profile",
+      "conclusion": "One and the same proposed word must satisfy the guarantee for every profile in the model.",
+      "definitions": "A function from Fin 13 to Fin 5 records one of the five agent labels for each of the thirteen ordered turns.",
+      "dependencies": "The introduction and §2.1 define universal words. Section 6.4 gives the timing of menu selection.",
+      "hypotheses": "The problem fixes five agents and thirteen goods and makes the picking order a word over the agent labels.",
+      "nonvacuity": "For example, the constant zero word is in the domain and can be evaluated against every Borda profile.",
+      "quantifiers": "The word is existentially quantified outside the universal quantifier over profiles. Only the execution may depend on the profile.",
+      "scope_and_credit": "The four authors ask for one word in Problem 7.4, second question. Their Theorem 6.8 chooses from five words after observing the profile.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank zero scores thirteen and rank twelve scores one. Different agents may use identical or distinct rankings.",
+      "clause": "positive-borda-profile",
+      "conclusion": "Every positive Borda score assignment determines the inverse encoding r(g) = 13 − v_i(g) in Fin 13.",
+      "definitions": "The permutation assigns distinct ranks from zero to twelve. Subtracting the rank from thirteen gives each score from one to thirteen exactly once.",
+      "dependencies": "Section 2.1 gives the score range. The pinned upstream score_bijOn verifies the score map for the same permutation encoding.",
+      "hypotheses": "Goods are distinct and the score of each agent is a bijection onto the positive Borda scores for thirteen goods.",
+      "nonvacuity": "The identity permutation gives a valid score assignment, and taking it for all five agents gives a valid profile.",
+      "quantifiers": "The target ranges over all functions from agents to permutations of the goods' ranks, independently for each agent.",
+      "scope_and_credit": "The Borda model is specified by the four authors and applies to every valuation in their five-cycle question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the last turn there is no later turn and bijectivity leaves exactly one remaining good to take.",
+      "clause": "sincere-picking",
+      "conclusion": "The picked good beats all other currently available goods, which is precisely the paper's sincere choice rule.",
+      "definitions": "The permutation lists the goods bijectively in picking order. At turn t the remaining goods are exactly the images of turns t and later.",
+      "dependencies": "Section 2.1 specifies sincere selection. The pinned upstream sincere_existsUnique proves existence and uniqueness in this encoding.",
+      "hypotheses": "Distinct ranks give a unique highest score in each nonempty set of remaining goods for the current agent.",
+      "nonvacuity": "Greedy choice from the remaining set constructs a sincere permutation for every word and profile, uniquely because each choice is forced.",
+      "quantifiers": "For each fixed word and profile, a pick permutation must satisfy the strict comparison at every pair of turns t < u.",
+      "scope_and_credit": "The authors prescribe a greedy run of the word. The existential permutation encodes that forced run for the selected profile.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An agent with no turns has the empty bundle with value zero. A single assigned turn gives the value of its one good.",
+      "clause": "additive-bundles",
+      "conclusion": "The bundles partition the goods and bundleValue computes the paper's additive valuation for any evaluating agent.",
+      "definitions": "The finite filter collects the turns of the bundle owner and mapping along the pick embedding yields the assigned goods.",
+      "dependencies": "Section 2.1 labels each picked good by its turn and defines additive values. Lean uses Finset.filter, Finset.map, and finite sums.",
+      "hypotheses": "There is one assignee per turn and the pick permutation uses every good exactly once. Borda valuations add over distinct goods.",
+      "nonvacuity": "The thirteen turns allocate all thirteen goods even when some bundles are empty. A constant word allocates all goods to one agent.",
+      "quantifiers": "For every agent, collect all turns assigned to that agent. For every evaluating agent, sum that agent's score on each good in the bundle.",
+      "scope_and_credit": "The paper uses turn labels for goods in each run. The permutation in the frozen model tracks their common labels across runs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two orientations can have different valuations. An empty target is skipped and a singleton leaves an empty bundle of value zero.",
+      "clause": "cycle-efx",
+      "conclusion": "Removing the good that i values least maximizes the retained value. The bound on this maximum is exactly the conjunction over all deletions.",
+      "definitions": "The graph is the standard undirected cycle on five vertices. The directed comparison erases one good from j's bundle and compares against i's whole bundle.",
+      "dependencies": "Section 2.1 on page 4 defines arcs and the one-removal defect. The pinned upstream C5 abbreviates the same Mathlib adjacency.",
+      "hypotheses": "Adjacency determines the comparison pairs, including the closing edge. The deletion is restricted to a good in the target bundle.",
+      "nonvacuity": "For a constant word, an adjacent agent has own value zero and the target keeps twelve positive-valued goods after deletion, so the test can fail.",
+      "quantifiers": "For every ordered adjacent pair i and j, test the inequality for each good g assigned to j, using i's valuation throughout.",
+      "scope_and_credit": "The four authors require local EFX on C₅, with comparisons in both directions of each edge and values from the observing agent.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Theorem 6.8 supplies a profile-dependent choice among five rotations. Problem 7.4 also separately asks about a K₄ menu and complete-graph menu finiteness.",
+      "clause": "spectrum-membership",
+      "conclusion": "The target is the positive membership statement. The pinned result proves its negation via the definitionally equal claim.",
+      "definitions": "The spectrum in §2.1 consists of the lengths of universal words. The frozen expression expands the membership at length thirteen on C₅.",
+      "dependencies": "Section 7, Problem 7.4 on page 14 asks the membership question. Section 2.1 fixes its meaning and Theorem 6.8 supplies context.",
+      "hypotheses": "The fixed graph, goods count, independent positive Borda scores, and sincere picking rule all enter the proposition explicitly.",
+      "nonvacuity": "The profile domain and unique sincere execution exist for every word, leaving a genuine EFX requirement for the same word across profiles.",
+      "quantifiers": "The claim asserts there exists a word such that for every profile its unique sincere pick permutation gives an EFX allocation.",
+      "scope_and_credit": "Anholcer, Bartkowiak, Bosek, and Grytczuk posed the question. The pinned TrureTuring result is the repository-derived negative answer.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d36e490c977dd40202dca4dbf216bf4ac01d185d635b8245dae87c3e3e0d7005",
+  "repository": "lean4human/L4H-20261209-090321-BAF9-FiveCycleThirteenTurnUniversalDraft",
+  "reviewer_operation": "site-review-1-5NycQFMbY9DY97BMtHdFJJ216YhXqi1Qb7QkLb-3w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses cover the fixed word, all independent positive Borda profiles, sincere execution, additive bundles, directed EFX and the positive assertion of spectrum membership. Relabeling the five cycle vertices and thirteen goods preserves the model. Strict ranks make sincere execution unique. For each nonempty target bundle the least-valued deletion maximizes the retained sum, so the Lean comparison for every deletion is equivalent to the paper's defect condition. The question and the five-rotation bound belong to the four paper authors. The separate pinned TrureTuring declaration refutes the complete positive assertion.",
+  "source_digest": "66069ebd3eb44130b303d917ea9897e73c151ad434f1a9677fa29ef870c6e3f4",
+  "target_id": "proposition"
+}

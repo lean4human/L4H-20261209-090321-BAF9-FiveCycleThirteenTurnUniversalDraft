@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A picking order names one agent for each turn. Fix it before the valuations are known.",
+      "id": "word-before-profile",
+      "lean_fragment": "∃ word : Fin 13 → Fin 5, ∀ profile : Fin 5 → Equiv.Perm (Fin 13),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each agent $i$ has a valuation $v_i$ that assigns the goods the scores $1,\\ldots,13$ bijectively",
+      "id": "positive-borda-profile",
+      "lean_fragment": "private def bordaScore (ranking : Equiv.Perm (Fin 13)) (good : Fin 13) : ℕ :=\n  13 - (ranking good).val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each time an agent is called, she takes her highest-scoring remaining good.",
+      "id": "sincere-picking",
+      "lean_fragment": "∀ t u, t < u → bordaScore (profile (word t)) (pick u) <\n    bordaScore (profile (word t)) (pick t)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "values each bundle by the sum of its scores. The agents' valuations range independently over all such bijections.\n\nA picking order names one agent for each turn. Fix it before the valuations are known. Each time an agent is called, she takes her highest-scoring remaining good. Write $X_i$ for the bundle obtained by agent $i$.",
+      "id": "additive-bundles",
+      "lean_fragment": "(univ.filter fun t => word t = agent).map pick.toEmbedding\n\nprivate def bundleValue (ranking : Equiv.Perm (Fin 13)) (goods : Finset (Fin 13)) : ℕ :=\n  ∑ g ∈ goods, bordaScore ranking g",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "EFX requires $v_i(X_i)\\ge v_i(X_j\\setminus\\{g\\})$ for every ordered pair $(i,j)$ of adjacent agents and every $g\\in X_j$. If $X_j$ is empty, there is no good to check in that direction.",
+      "id": "cycle-efx",
+      "lean_fragment": "∀ i j, (SimpleGraph.cycleGraph 5).Adj i j → ∀ g ∈ draftBundle word pick j,\n    bundleValue (profile i) ((draftBundle word pick j).erase g) ≤\n      bundleValue (profile i) (draftBundle word pick i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the notation of the paper, is $13\\in\\sigma(C_5)$?",
+      "id": "spectrum-membership",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ word : Fin 13 → Fin 5, ∀ profile : Fin 5 → Equiv.Perm (Fin 13),\n    ∃ pick : Equiv.Perm (Fin 13), sincereDraft word profile pick ∧ cycleEFX word profile pick",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9c262195ecbf38ff3f44f412ffdd90a47c4e904e",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition formalizes membership of thirteen in the universal-length spectrum of the five-cycle. The existence of the word precedes the universal profile quantifier, and the sincere draft is determined by that word and profile.",
+      "credit": "Marcin Anholcer, Maciej Bartkowiak, Bartłomiej Bosek, and Jarosław Grytczuk posed the question and established the five-rotation guarantee in arXiv:2612.02800v1. TrureTuring contributors supplied the Lean refutation of the single-word assertion at the pinned revision.",
+      "motivation": "Theorem 6.8 gives five fixed rotations on the five-cycle. For any positive Borda profile, a designer can select a rotation that yields an EFX allocation. Problem 7.4 asks whether a single order suffices for thirteen goods.",
+      "statement": "Does there exist a fixed picking order of thirteen turns that guarantees envy-freeness up to any good (EFX) along the five-cycle for every positive Borda valuation profile? In the notation of the paper, is $13\\in\\sigma(C_5)$?",
+      "title": "Anholcer et al. Problem 7.4 on universal thirteen-turn drafts on the five-cycle"
+    },
+    "zh": {
+      "contribution": "冻结命题形式化十三是否属于五阶圈的通用长度谱。选取顺序的存在量词位于估值配置的全称量词之前，而顺序和估值配置唯一确定按真实偏好选取的过程。",
+      "credit": "Marcin Anholcer、Maciej Bartkowiak、Bartłomiej Bosek 与 Jarosław Grytczuk 在 arXiv:2612.02800v1 提出该问题，并给出五套轮换顺序的保证。单顺序命题的 Lean 否证由固定版本的 TrureTuring 贡献者给出。",
+      "motivation": "定理 6.8 预先固定五套轮换顺序，观察任一正 Borda 估值配置后即可从中选出一套，在五阶圈上分配十三件物品并满足 EFX。问题 7.4 第二问询问一套固定顺序是否足够。",
+      "statement": "是否存在一个固定的十三轮选取顺序，使得对每一种正 Borda 估值配置，按该顺序选取所得的分配都在五阶圈的各条边上满足任意移除一件物品后的无嫉妒性（EFX）？用论文的记号，这就是问 $13\\in\\sigma(C_5)$ 是否成立。",
+      "title": "Anholcer 等人的问题 7.4（五阶圈上的通用十三轮选取顺序）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-090321-BAF9-FiveCycleThirteenTurnUniversalDraft",
+  "review_scope": {
+    "boundary_cases": "The word may repeat or omit agent labels. On the last turn the unique unpicked good is taken. An empty target bundle imposes no EFX clause in that direction, and deleting the sole good from a singleton leaves value zero.",
+    "correspondence": {
+      "conclusion": "The proposition asserts the existence of a fixed thirteen-turn word whose sincere allocation satisfies EFX along each arc for every positive Borda profile.",
+      "correspondence": "Zero-based labels identify the cycle vertices, turns, and goods with the appropriate finite types. The map from rank r to score 13 − r is a bijection. The strict comparisons against all later picks specify the unique greedy run, and the least-valued deletion in the paper is equivalent to testing every deletion.",
+      "definitions": "Section 2.1 on pages 3–4 defines positive additive Borda profiles, sincere picking, the ordered comparison on each arc, and the spectrum of lengths of universal words.",
+      "hypotheses": "The comparison graph is the five-cycle and there are thirteen goods. Each of the five agents may independently assign the scores one through thirteen bijectively to the goods.",
+      "reviewer": "site-review-1-5NycQFMbY9DY97BMtHdFJJ216YhXqi1Qb7QkLb-3w",
+      "scope": "The frozen proposition decides the second question of Problem 7.4. The first concerns a two-word menu for six goods on K₄, and the last concerns finiteness of complete-graph menus.",
+      "source_statement": "Anholcer, Bartkowiak, Bosek, and Grytczuk ask whether thirteen belongs to the universal-length spectrum of the five-cycle in arXiv:2612.02800v1, §7, Problem 7.4, second question, printed and PDF page 14."
+    },
+    "dependencies": "The mathematical definitions come from §2.1, and the precise question and the five-rotation bound appear on page 14. The target imports Mathlib's finite sums and cycle graph. The pinned upstream proof separately supplies the refutation.",
+    "domains": "Every function from Fin 13 to Fin 5 is an admissible word and each profile is an independent tuple of five permutations of Fin 13. A permutation of the goods indexed by turns assigns every good exactly once.",
+    "nonvacuity": "There are words and profiles, including a constant word and the profile of five identity rankings. Every word and profile determine a unique sincere run. For the constant word, a neighbor with no goods envies the thirteen-good bundle after any one deletion.",
+    "preparer": "site-publication-9c262195ecbf38ff3f44f412ffdd90a47c4e904e",
+    "reviewer": "site-review-1-5NycQFMbY9DY97BMtHdFJJ216YhXqi1Qb7QkLb-3w",
+    "source_sha256": "66069ebd3eb44130b303d917ea9897e73c151ad434f1a9677fa29ef870c6e3f4",
+    "target_digest": "94169acc3e53df6d38827d6048ab80b70f64732ee1c438cbfe6767c70cae8f70"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Marcin Anholcer",
+      "Maciej Bartkowiak",
+      "Bartłomiej Bosek",
+      "Jarosław Grytczuk"
+    ],
+    "locator": "arXiv:2612.02800v1, §7, Problem 7.4 (Menus), second question, “Is 13 ∈ σ(C₅)?” (p. 14).",
+    "path": "README.md",
+    "prior_credit": "Marcin Anholcer, Maciej Bartkowiak, Bartłomiej Bosek, and Jarosław Grytczuk posed the question. Their Theorem 6.8 gives a five-word menu from which a working order can be chosen for each profile. TrureTuring formalized the negative answer to the single-order question in Lean.",
+    "revision": "9c262195ecbf38ff3f44f412ffdd90a47c4e904e",
+    "sha256": "66069ebd3eb44130b303d917ea9897e73c151ad434f1a9677fa29ef870c6e3f4"
+  },
+  "source_digest": "66069ebd3eb44130b303d917ea9897e73c151ad434f1a9677fa29ef870c6e3f4",
+  "sources": {
+    "README.md": {
+      "sha256": "66069ebd3eb44130b303d917ea9897e73c151ad434f1a9677fa29ef870c6e3f4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Fin\nimport Mathlib.Combinatorics.SimpleGraph.CycleGraph\n\nopen Finset\n\n/-- Rank zero gives score thirteen, and rank twelve gives score one. -/\nprivate def bordaScore (ranking : Equiv.Perm (Fin 13)) (good : Fin 13) : ℕ :=\n  13 - (ranking good).val\n\n/-- The picked good outranks every good picked later for the agent taking it. -/\nprivate def sincereDraft (word : Fin 13 → Fin 5) (profile : Fin 5 → Equiv.Perm (Fin 13))\n    (pick : Equiv.Perm (Fin 13)) : Prop :=\n  ∀ t u, t < u → bordaScore (profile (word t)) (pick u) <\n    bordaScore (profile (word t)) (pick t)\n\nprivate def draftBundle (word : Fin 13 → Fin 5) (pick : Equiv.Perm (Fin 13))\n    (agent : Fin 5) : Finset (Fin 13) :=\n  (univ.filter fun t => word t = agent).map pick.toEmbedding\n\nprivate def bundleValue (ranking : Equiv.Perm (Fin 13)) (goods : Finset (Fin 13)) : ℕ :=\n  ∑ g ∈ goods, bordaScore ranking g\n\n/-- Both directions of each cycle edge satisfy the comparison after every deletion. -/\nprivate def cycleEFX (word : Fin 13 → Fin 5) (profile : Fin 5 → Equiv.Perm (Fin 13))\n    (pick : Equiv.Perm (Fin 13)) : Prop :=\n  ∀ i j, (SimpleGraph.cycleGraph 5).Adj i j → ∀ g ∈ draftBundle word pick j,\n    bundleValue (profile i) ((draftBundle word pick j).erase g) ≤\n      bundleValue (profile i) (draftBundle word pick i)\n\n/-- Anholcer et al., Problem 7.4, second question: is thirteen in the spectrum of C₅? -/\ndef wishpool_target_prop : Prop :=\n  ∃ word : Fin 13 → Fin 5, ∀ profile : Fin 5 → Equiv.Perm (Fin 13),\n    ∃ pick : Equiv.Perm (Fin 13), sincereDraft word profile pick ∧ cycleEFX word profile pick\n",
+    "state": "preparing",
+    "target_digest": "94169acc3e53df6d38827d6048ab80b70f64732ee1c438cbfe6767c70cae8f70"
+  },
+  "target_id": "proposition"
+}
